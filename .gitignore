@@ -1,0 +1,16 @@
+# Dependencias
+node_modules/
+
+# Claves y configuración local (nunca se suben)
+.env
+.env.*
+!.env.example
+
+# Archivos generados
+.expo/
+dist/
+*.log
+
+# Sistema
+.DS_Store
+Thumbs.db
