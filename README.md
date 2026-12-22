@@ -15,10 +15,10 @@ APLICACION/
 │   ├── App.tsx             → arranque y barra de pestañas
 │   ├── assets/             → iconos y pantalla de carga
 │   └── src/
-│       ├── pantallas/      → Armario, Outfits (pestaña Combinar) y Probador
-│       ├── componentes/    → piezas reutilizables: Boton, Chip, Muestras
-│       ├── servicios/      → api (servidor), almacen (guardar datos), foto (cámara/galería)
-│       ├── estilos/        → tema: colores y estilos comunes
+│       ├── pantallas/      → Inicio, Armario, Combinar y Probador
+│       ├── componentes/    → piezas reutilizables: Pantalla, Fila, Foto, Boton, Icono, Estado
+│       ├── servicios/      → api (servidor), almacen (guardar datos), foto (cámara/galería), useAtras (botón atrás)
+│       ├── estilos/        → tema: colores, tipografías y estilos comunes
 │       └── tipos/          → tipos de datos: Prenda, Outfit, ocasiones…
 └── server/                 → servidor (Node + Express) que guarda la clave y habla con la IA
     ├── .env                → tu clave de OpenRouter (no la compartas)
@@ -91,7 +91,7 @@ npx expo start
 - `server/src/servicios/openrouter.ts` → cliente de OpenRouter: chat con salida JSON forzada por esquema (validado con Zod) y generación de imágenes (`/api/v1/images`).
 - `server/src/servicios/estilista.ts` → `clasificarPrenda` (foto → categoría, zona, colores con hex, estilo, formalidad 1–5) y `sugerirOutfits` (fichas del armario + ocasión → 2–4 conjuntos con explicación de colores).
 - `server/src/servicios/probador.ts` → probador: manda tu foto y las de las prendas al modelo de imagen en una sola petición.
-- `app/` → tres pestañas (Armario, Combinar, Probador). El armario se guarda en el propio dispositivo (AsyncStorage).
+- `app/` → cuatro pestañas (Inicio, Armario, Combinar, Probador). El armario se guarda en el propio dispositivo (AsyncStorage).
 
 ## Limitaciones actuales e ideas siguientes
 

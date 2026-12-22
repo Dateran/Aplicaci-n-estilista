@@ -10,6 +10,8 @@ async function post<T>(ruta: string, body: unknown): Promise<T> {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
+  }).catch(() => {
+    throw new Error("No hay conexión con el servidor. Comprueba que está arrancado y que estás en la misma wifi.");
   });
   const json = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(json.error ?? `Error ${res.status}`);

@@ -30,18 +30,27 @@ export const OCASIONES = [
   "Fiesta",
   "Entrevista",
   "Boda",
-  "Casual / día a día",
+  "Día a día",
   "Deporte",
   "Viaje",
 ];
 
 export const ETIQUETA_ZONA: Record<Prenda["zona"], string> = {
-  superior: "Parte de arriba",
-  inferior: "Parte de abajo",
-  cuerpo_entero: "Vestidos / monos",
+  superior: "Partes de arriba",
+  inferior: "Partes de abajo",
+  cuerpo_entero: "Vestidos y monos",
   calzado: "Calzado",
   exterior: "Chaquetas y abrigos",
   accesorio: "Accesorios",
 };
 
 export const dataUri = (b64: string) => `data:image/jpeg;base64,${b64}`;
+
+const CATEGORIAS: Record<string, string> = {
+  pantalon: "Pantalón",
+  pantalon_corto: "Pantalón corto",
+};
+export const nombreCategoria = (c: string) =>
+  CATEGORIAS[c] ?? (c.charAt(0).toUpperCase() + c.slice(1)).replace(/_/g, " ");
+
+export const ETIQUETA_FORMALIDAD = ["Muy informal", "Informal", "Para todo", "Arreglado", "De gala"];
