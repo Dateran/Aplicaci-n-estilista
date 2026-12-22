@@ -1,9 +1,17 @@
+import Constants from "expo-constants";
+import { Platform } from "react-native";
 import type { Outfit, Prenda } from "../tipos";
 import { dataUri } from "../tipos";
 
-// En el móvil "localhost" es el propio teléfono: pon aquí la IP de tu PC
-// (ipconfig -> "Dirección IPv4"), o define EXPO_PUBLIC_API_URL en app/.env
-export const API_URL = process.env.EXPO_PUBLIC_API_URL ?? "http://localhost:3001";
+// El servidor corre en el mismo PC que sirve la app, así que usamos su dirección.
+// En el móvil "localhost" sería el propio teléfono; Expo nos dice la IP del PC.
+function direccionDelPC() {
+  if (Platform.OS === "web") return typeof window === "undefined" ? "localhost" : window.location.hostname;
+  return Constants.expoConfig?.hostUri?.split(":")[0] ?? "localhost";
+}
+
+// Para usar otra dirección (por ejemplo, un servidor en internet): EXPO_PUBLIC_API_URL en app/.env
+export const API_URL = process.env.EXPO_PUBLIC_API_URL ?? `http://${direccionDelPC()}:3001`;
 
 async function post<T>(ruta: string, body: unknown): Promise<T> {
   const res = await fetch(`${API_URL}${ruta}`, {
@@ -11,7 +19,7 @@ async function post<T>(ruta: string, body: unknown): Promise<T> {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   }).catch(() => {
-    throw new Error("No hay conexión con el servidor. Comprueba que está arrancado y que estás en la misma wifi.");
+    throw new Error(`No encuentro el servidor en ${API_URL}. Arráncalo en tu PC con "npm run dev" dentro de la carpeta server. Si usas el móvil, conéctalo a la misma wifi.`);
   });
   const json = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(json.error ?? `Error ${res.status}`);

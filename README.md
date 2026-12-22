@@ -80,11 +80,15 @@ npx expo start
 ```
 
 - **En el navegador**: pulsa `w`.
-- **En el móvil**: abre Expo Go y escanea el QR. El móvil y el PC deben estar en la misma wifi, y la app tiene que saber la IP de tu PC:
-  1. Ejecuta `ipconfig` y copia la *Dirección IPv4* (p. ej. `192.168.1.40`).
-  2. Crea `app/.env` con: `EXPO_PUBLIC_API_URL=http://192.168.1.40:3001`
-  3. Reinicia `npx expo start`.
-  4. Si Windows pregunta por el firewall para Node, permite *redes privadas*.
+- **En el móvil**: abre Expo Go y escanea el QR. El móvil y el PC deben estar en la misma wifi; la app encuentra sola la dirección de tu PC.
+
+**Hacen falta las dos terminales abiertas a la vez.** Si la app dice que no encuentra el servidor:
+
+1. Mira que la terminal del servidor siga abierta y sin errores.
+2. Desde el navegador del móvil, abre `http://IP-DE-TU-PC:3001/api/salud` (la IP sale con `ipconfig`). Debe poner `{"ok":true}`.
+3. Si no carga, el firewall de Windows lo está bloqueando: permite Node.js en el tipo de red que uses (privada o pública).
+
+Para usar otra dirección, crea `app/.env` con `EXPO_PUBLIC_API_URL=http://direccion:3001`.
 
 ## Cómo funciona por dentro
 
