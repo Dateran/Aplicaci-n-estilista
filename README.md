@@ -6,7 +6,7 @@ App multiplataforma (Android, iPhone y web) para:
 2. **Combinar**: eliges una ocasión (cita, reunión, fiesta, boda…) y la IA crea conjuntos con tus prendas según la armonía de colores.
 3. **Probador**: subes una foto tuya y ves el conjunto puesto, calzado incluido (lo genera un modelo de imagen).
 
-Toda la IA pasa por **OpenRouter**: una sola clave y un solo saldo para usar modelos de Anthropic, Google, OpenAI, etc.
+Toda la IA pasa por **OpenRouter**: una sola clave y un solo saldo. Toda la app usa modelos **Gemini** de Google.
 
 ```
 APLICACION/
@@ -57,8 +57,8 @@ Opcionalmente puedes cambiar los modelos sin tocar código:
 
 | Variable | Para qué | Por defecto | Alternativas |
 |---|---|---|---|
-| `OPENROUTER_MODEL` | clasificar fotos y crear conjuntos (debe aceptar imágenes) | `anthropic/claude-opus-5.5` | `anthropic/claude-haiku-5.5` (mucho más barato), `google/gemini-3.5-flash-lite`, `openai/gpt-5.4-mini` |
-| `OPENROUTER_IMAGE_MODEL` | generar la imagen del probador | `google/gemini-3.1-flash-image` | `google/gemini-3-pro-image` (más calidad), `openai/gpt-5.4-image-2` |
+| `OPENROUTER_MODEL` | clasificar fotos y crear conjuntos (debe aceptar imágenes) | `google/gemini-3.8-flash` | `google/gemini-3.5-flash-lite` (más barato), `google/gemini-4-carbon` (más caro y potente) |
+| `OPENROUTER_IMAGE_MODEL` | generar la imagen del probador | `google/gemini-3.1-flash-image` | `google/gemini-3-pro-image` (más caro, pensado para más calidad) |
 
 La lista completa y los precios están en https://openrouter.ai/models. Clasificar una prenda envía una foto pequeña; crear conjuntos solo envía texto (no las fotos); el probador es lo más caro porque genera una imagen.
 

@@ -40,7 +40,6 @@ export async function clasificarPrenda(imageBase64: string, mediaType: MediaType
   const r = await chatJSON({
     nombre: "prenda",
     schema: ClasificacionSchema,
-    maxTokens: 2000,
     system:
       "Eres un estilista experto. Analizas fotos de UNA prenda de ropa y la catalogas. " +
       "Responde siempre en español. 'zona' indica dónde se lleva la prenda. " +

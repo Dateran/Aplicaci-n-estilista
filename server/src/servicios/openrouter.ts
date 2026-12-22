@@ -1,12 +1,12 @@
 import { z } from "zod";
 
 // Cliente mínimo para OpenRouter (https://openrouter.ai). Una sola clave da acceso
-// a modelos de muchas empresas; el modelo se elige con un texto tipo "anthropic/claude-opus-5.5".
+// a todos los modelos; aquí usamos los de Google (Gemini) para todo.
 const BASE = "https://openrouter.ai/api/v1";
 
 export const MODELOS = {
   // Clasificar fotos y crear conjuntos: tiene que aceptar imágenes y salida JSON.
-  texto: () => process.env.OPENROUTER_MODEL ?? "anthropic/claude-opus-5.5",
+  texto: () => process.env.OPENROUTER_MODEL ?? "google/gemini-3.8-flash",
   // Probador: tiene que generar imágenes.
   imagen: () => process.env.OPENROUTER_IMAGE_MODEL ?? "google/gemini-3.1-flash-image",
 };
@@ -63,11 +63,12 @@ export async function chatJSON<T>(opts: {
   schema: z.ZodType<T>;
   system: string;
   user: Contenido;
-  maxTokens?: number;
 }): Promise<T> {
   const json = await llamar("/chat/completions", {
     model: MODELOS.texto(),
-    max_tokens: opts.maxTokens ?? 8000,
+    // Gemini piensa antes de responder y eso cuenta en el límite: pensar poco y dejar margen.
+    max_tokens: 8000,
+    reasoning: { effort: "low" },
     messages: [
       { role: "system", content: opts.system },
       { role: "user", content: opts.user },
@@ -79,6 +80,7 @@ export async function chatJSON<T>(opts: {
     // Solo usar proveedores que respeten el formato JSON pedido.
     provider: { require_parameters: true },
   });
+  if (json.choices?.[0]?.finish_reason === "length") throw new Error("La respuesta de la IA se ha cortado. Prueba otra vez.");
   const texto: string = json.choices?.[0]?.message?.content ?? "";
   // Por si algún modelo envuelve el JSON en ```json ... ```
   const limpio = texto.replace(/^\s*```(?:json)?\s*/i, "").replace(/\s*```\s*$/, "");
