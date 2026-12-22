@@ -36,8 +36,11 @@ function pedirCodigo(incorrecto: boolean) {
   return pregunta;
 }
 
+// También en memoria: si el navegador no deja guardar (sin espacio o en privado), no se vuelve a pedir en cada foto.
+let codigoActual: string | null = null;
+
 async function post<T>(ruta: string, body: unknown): Promise<T> {
-  const guardado = await cargarCodigo().catch(() => null);
+  const guardado = codigoActual ?? (await cargarCodigo().catch(() => null));
   let codigo = guardado;
   const cuerpo = JSON.stringify(body);
   for (;;) {
@@ -58,7 +61,10 @@ async function post<T>(ruta: string, body: unknown): Promise<T> {
       if (!codigo) throw new Error("Necesitas el código de acceso para usar la IA.");
       continue;
     }
-    if (codigo && codigo !== guardado) await guardarCodigo(codigo).catch(() => {}); // el servidor lo ha aceptado
+    if (codigo && codigo !== guardado) {
+      codigoActual = codigo; // el servidor lo ha aceptado
+      await guardarCodigo(codigo).catch(() => {});
+    }
     if (res.status === 413) throw new Error("Las fotos pesan demasiado. Prueba con menos prendas.");
     if (res.status === 504) throw new Error("La IA ha tardado demasiado. Prueba otra vez.");
     if (!res.ok || !json) throw new Error(json?.error ?? `Error ${res.status}`);

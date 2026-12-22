@@ -12,7 +12,7 @@ export const exigirCodigo: RequestHandler = (req, res, next) => {
   const codigo = process.env.CODIGO_ACCESO?.trim() ?? "";
   if (!codigo && !process.env.VERCEL) return next();
   if (codigo.length < MINIMO) {
-    res.status(503).json({ error: `Falta configurar CODIGO_ACCESO (mínimo ${MINIMO} caracteres) en las variables de entorno.` });
+    res.status(503).json({ error: `Esta web no tiene la IA activada. No es un fallo tuyo ni tienes que escribir nada aquí: quien la administra debe añadir CODIGO_ACCESO (mínimo ${MINIMO} caracteres) en Vercel y volver a publicarla.` });
     return;
   }
   const recibido = req.get("x-codigo-acceso") ?? "";
