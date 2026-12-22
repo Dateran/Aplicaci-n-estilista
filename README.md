@@ -11,6 +11,8 @@ Toda la IA pasa por **OpenRouter**: una sola clave y un solo saldo para usar mod
 ```
 APLICACION/
 ├── README.md
+├── vercel.json             → le dice a Vercel cómo construir el proyecto
+├── vercel/                 → construir: prepara la web y el servidor para Vercel
 ├── app/                    → la app (Expo + React Native, TypeScript)
 │   ├── App.tsx             → arranque y barra de pestañas
 │   ├── assets/             → iconos y pantalla de carga
@@ -23,8 +25,9 @@ APLICACION/
 └── server/                 → servidor (Node + Express) que guarda la clave y habla con la IA
     ├── .env                → tu clave de OpenRouter (no la compartas)
     └── src/
-        ├── index.ts        → arranque del servidor
-        ├── config/         → env: carga del archivo .env
+        ├── index.ts        → arranque del servidor en tu PC
+        ├── app.ts          → el servidor en sí (lo usan tu PC y Vercel)
+        ├── config/         → env: carga del archivo .env; acceso: código de acceso
         ├── rutas/          → ia: /api/clasificar, /api/outfits y /api/probar
         └── servicios/      → openrouter (conexión), estilista (clasificar y combinar), probador
 ```
@@ -89,6 +92,23 @@ npx expo start
 3. Si no carga, el firewall de Windows lo está bloqueando: permite Node.js en el tipo de red que uses (privada o pública).
 
 Para usar otra dirección, crea `app/.env` con `EXPO_PUBLIC_API_URL=http://direccion:3001`.
+
+## Publicar en Vercel
+
+Vercel publica la web y el servidor juntos, en la misma dirección, cada vez que subes cambios a la rama `main`.
+
+1. En tu proyecto de Vercel, entra en **Settings → Environment Variables** y añade:
+
+   | Nombre | Valor |
+   |---|---|
+   | `OPENROUTER_API_KEY` | tu clave de OpenRouter |
+   | `CODIGO_ACCESO` | un código inventado por ti, de 12 caracteres o más |
+
+   Si quieres, también `OPENROUTER_MODEL` y `OPENROUTER_IMAGE_MODEL`.
+2. En **Settings → General**, *Root Directory* debe estar vacío.
+3. Las variables solo se aplican al volver a publicar: **Deployments → ⋯ → Redeploy**.
+
+La web es pública y cada uso de la IA gasta tu saldo: por eso la app pide `CODIGO_ACCESO` la primera vez en cada dispositivo. Dáselo solo a quien quieras que la use. Como protección extra, pon un límite de gasto a la clave en https://openrouter.ai/keys.
 
 ## Cómo funciona por dentro
 

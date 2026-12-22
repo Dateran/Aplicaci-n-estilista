@@ -6,6 +6,7 @@ import { StatusBar } from "expo-status-bar";
 import React, { useEffect, useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
+import { CodigoAcceso } from "./src/componentes/CodigoAcceso";
 import { Icono, type NombreIcono } from "./src/componentes/Icono";
 import { ANCHO_MAX, C, F } from "./src/estilos/tema";
 import { Armario, type VistaArmario } from "./src/pantallas/Armario";
@@ -142,6 +143,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <Contenido />
+      <CodigoAcceso />
     </SafeAreaProvider>
   );
 }

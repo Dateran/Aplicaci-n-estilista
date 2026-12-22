@@ -13,7 +13,7 @@ export const MODELOS = {
 
 function cabeceras() {
   const key = process.env.OPENROUTER_API_KEY;
-  if (!key) throw new Error("Falta la clave de OpenRouter: añade OPENROUTER_API_KEY en server/.env");
+  if (!key) throw new Error(`Falta la clave de OpenRouter: añade OPENROUTER_API_KEY en ${process.env.VERCEL ? "las variables de entorno de Vercel" : "server/.env"}`);
   return {
     Authorization: `Bearer ${key}`,
     "Content-Type": "application/json",

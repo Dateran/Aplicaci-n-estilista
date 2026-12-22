@@ -26,3 +26,10 @@ export async function elegirFoto(origen: "camara" | "galeria"): Promise<string |
   const out = await img.saveAsync({ format: SaveFormat.JPEG, compress: 0.75, base64: true });
   return out.base64 ?? null;
 }
+
+/** Reduce una foto ya guardada (JPEG base64) a un alto máximo de `alto` px. */
+export async function reducir(b64: string, alto: number): Promise<string> {
+  const img = await ImageManipulator.manipulate(`data:image/jpeg;base64,${b64}`).resize({ height: alto }).renderAsync();
+  const out = await img.saveAsync({ format: SaveFormat.JPEG, compress: 0.7, base64: true });
+  return out.base64 ?? b64;
+}

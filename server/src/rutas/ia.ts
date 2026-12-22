@@ -8,7 +8,11 @@ export const rutasIA = express.Router();
 const wrap =
   (fn: (req: express.Request) => Promise<unknown>) => async (req: express.Request, res: express.Response) => {
     try {
-      res.json(await fn(req));
+      // En trozos: así Vercel deja pasar imágenes de más de 4,5 MB.
+      const texto = JSON.stringify(await fn(req));
+      res.type("json");
+      for (let i = 0; i < texto.length; i += 65536) res.write(texto.slice(i, i + 65536));
+      res.end();
     } catch (err) {
       console.error(err);
       res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
